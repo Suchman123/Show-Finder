@@ -222,7 +222,7 @@ async function getEpisodes(show) {
     episodesContainer.textContent = "Loading episodes...";
     seasonSelect.innerHTML = '<option value="all">All Seasons</option>';
     runtimeText.textContent = "Total Runtime: Loading...";
-    seasonChart.replaceChildren();
+    seasonChart.getContext("2d").clearRect(0, 0, seasonChart.width, seasonChart.height);
     chartDescription.textContent = "";
 
     errorMessage.textContent = "";
@@ -359,47 +359,40 @@ seasonSelect.addEventListener("change", function() {
 });
 
 function updateChart() {
-    const seasonCounts = {};
+    const canvas = document.getElementById("seasonChart");
+    const ctx = canvas.getContext("2d");
 
-    currentEpisodes.forEach(function(episode) {
-        const season = episode.season;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        if (!seasonCounts[season]) {
-            seasonCounts[season] = 0;
-        }
+    const counts = {};
 
-        seasonCounts[season]++;
+    currentEpisodes.forEach(ep => {
+        counts[ep.season] = (counts[ep.season] || 0) + 1;
     });
 
-    seasonChart.replaceChildren();
+    const seasons = Object.keys(counts).sort((a, b) => a - b);
+    const max = Math.max(...Object.values(counts), 1);
 
-    const seasons = Object.keys(seasonCounts).sort(function(a, b) {
-        return Number(a) - Number(b);
+    const barWidth = 50;
+    const gap = 30;
+
+    seasons.forEach((season, index) => {
+        const height = counts[season] / max * 150;
+        const x = 40 + index * (barWidth + gap);
+        const y = 190 - height;
+
+        ctx.fillStyle = "#0d6efd";
+        ctx.fillRect(x, y, barWidth, height);
+
+        ctx.fillStyle = "white";
+        ctx.textAlign = "center";
+        ctx.fillText(counts[season], x + barWidth / 2, y - 8);
+        ctx.fillText("S" + season, x + barWidth / 2, 210);
     });
 
-    const maxEpisodes = Math.max(...Object.values(seasonCounts), 1);
-
-    seasons.forEach(function(season) {
-        const count = seasonCounts[season];
-        const bar = document.createElement("div");
-        bar.className = "chart-bar";
-        bar.style.height = (count / maxEpisodes * 130) + "px";
-        const number = document.createElement("strong");
-        number.textContent = count;
-
-        const label = document.createElement("span");
-        label.textContent = "Season " + season;
-
-        bar.append(number, label);
-        seasonChart.appendChild(bar);
-    });
-
-    chartDescription.textContent =
-        "Episodes per season: " +
-        seasons.map(function(season) {
-            return "Season " + season + " has " +
-                seasonCounts[season] + " episodes";
-        }).join("; ") + ".";
+    chartDescription.textContent = seasons.map(season =>
+        `Season ${season}: ${counts[season]} episodes`
+    ).join("; ");
 }
 
 function showError(message, retryFunction) {
