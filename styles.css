@@ -1,0 +1,168 @@
+body {
+    background-color: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+h2, h4, h5 {
+    color: white;
+}
+.form-control {
+    background-color: #252525;
+    color: white;
+    border: 1px solid #444;
+    padding: 12px;
+}
+
+.form-control::placeholder {
+    color: #999;
+}
+
+.form-control:focus {
+    background-color: #252525;
+    color: white;
+    border-color: #0d6efd;
+    box-shadow: none;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}
+
+.form-select {
+    background-color: #252525;
+    color: white;
+    border: 1px solid #444;
+    padding: 12px;
+}
+
+.form-select:focus {
+    background-color: #252525;
+    color: white;
+    border-color: #0d6efd;
+    box-shadow: none;
+}
+
+.form-select option {
+    background-color: #252525;
+    color: white;
+}
+
+.show-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+    transition: 0.2s;
+}
+
+.show-card:hover {
+    transform: translateY(-5px);
+    border-color: #0d6efd;
+}
+
+.show-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background-color: #252525;
+}
+
+.show-card .card-body {
+    padding: 15px;
+}
+
+.show-card h5 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.episode-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 15px;
+    height: 100%;
+}
+
+.episode-card h6 {
+    color: white;
+}
+
+.chart-container {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    min-height: 180px;
+    padding: 15px;
+    padding-bottom: 35px;
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.chart-bar {
+    min-width: 45px;
+    background-color: #0d6efd;
+    border-radius: 5px 5px 0 0;
+    position: relative;
+    text-align: center;
+    color: white;
+    font-size: 12px;
+}
+
+.chart-bar span {
+    position: absolute;
+    bottom: -25px;
+    left: 0;
+    right: 0;
+}
+
+.chart-bar strong {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+}
+
+#errorMessage {
+    color: #ff6b6b;
+}
+
+#loadingMessage {
+    color: #0dcaf0;
+}
+
+footer {
+    background-color: #1e1e1e;
+    border-top: 1px solid #333;
+}
+
+footer a {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .show-card img {
+        height: 220px;
+    }
+
+    .chart-bar {
+        min-width: 35px;
+    }
+}
